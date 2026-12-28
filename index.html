@@ -33,9 +33,9 @@ small{display:block;font-weight:500;color:var(--fraco)}
 <nav id="modos"></nav>
 <div id="lista"></div>
 </main><script>
-const TIERS=["HT1","LT1","HT2","LT2","HT3","LT3","HT4","LT4","HT5","LT5"],MODOS=["Sword","Axe","Crystal","UHC","Pot","NethPot","SMP","Mace","SpearMace"];
+const TIERS=["HT1","LT1","HT2","LT2","HT3","LT3","HT4","LT4","HT5","LT5"],MODOS=["Vanilla","Sword","Axe","UHC","Pot","NethPot","SMP","Mace","SpearMace"];
 // os nomes precisam ser iguais aos que o bot salva
-const SUBMODOS=["Minecart","Diamond Vanilla","Debuff","Elytra","Speed","Creeper","Manhunt","Diamond SMP","Bow","Bed PvP","OG Vanilla","Trident"];
+const SUBMODOS=["CartPvP","Diamond Vanilla","Debuff","Elytra","Speed","Creeper","Manhunt","Diamond SMP","Bow","Bed PvP","OG Vanilla","Trident"];
 const GRUPOS={Tiers:MODOS,'Sub Tiers':SUBMODOS};
 let grupo='Tiers';
 // só os tiers do grupo aberto
@@ -87,8 +87,7 @@ menuModos();
 const dc=el('a','Discord','dc');dc.href='https://discord.gg/TGktHyehU';dc.target='_blank';dc.rel='noopener';
 document.body.prepend(dc);
 busca.oninput=desenhar;
-// Endereço do bot. Se ele rodar em uma hospedagem, troque pelo endereço dela.
-const BOT='http://localhost:3000';
+// O bot grava jogadores.json neste repositório.
 let ultimo='';
 function mostrar(lista,estado){
   jogadores=lista;
@@ -97,7 +96,7 @@ function mostrar(lista,estado){
 }
 async function atualizar(){
   try{
-    const r=await fetch(BOT+'/dados',{cache:'no-store'});
+    const r=await fetch('jogadores.json?'+Date.now(),{cache:'no-store'});
     if(!r.ok)throw new Error(r.status);
     const texto=await r.text();
     const lista=JSON.parse(texto);
@@ -105,9 +104,9 @@ async function atualizar(){
     else total.textContent=jogadores.length+(jogadores.length===1?' jogador':' jogadores');
   }catch{
     ultimo='';
-    total.textContent=jogadores.length+(jogadores.length===1?' jogador':' jogadores')+' (bot desligado, lista salva)';
+    total.textContent=jogadores.length+(jogadores.length===1?' jogador':' jogadores')+' (lista salva)';
   }
-  setTimeout(atualizar,5000);
+  setTimeout(atualizar,30000);
 }
 mostrar(DADOS,'');
 atualizar();
